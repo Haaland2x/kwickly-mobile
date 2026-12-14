@@ -1,0 +1,22 @@
+meta {
+  name: Login pending provider rejected
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{fixtureProviderEmail}}",
+    "password": "{{demoProviderPassword}}"
+  }
+}
+
+docs {
+  Expect 403 while the fixture provider is pending admin approval - no token issued. After admin/approve-provider runs it becomes active and this returns 200 instead; re-run npm run setup:demo to reset it to pending.
+}

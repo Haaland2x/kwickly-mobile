@@ -1,0 +1,19 @@
+meta {
+  name: My bookings (customer)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/bookings/mine
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jwtCustomer}}
+}
+
+docs {
+  Expect 200 array of the customer's bookings with payment state. Bearer-only. 403 for providers/admins (role guard).
+}

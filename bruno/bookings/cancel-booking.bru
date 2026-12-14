@@ -1,0 +1,19 @@
+meta {
+  name: Cancel booking (customer, owner)
+  type: http
+  seq: 8
+}
+
+delete {
+  url: {{baseUrl}}/api/bookings/{{bookingId2}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jwtCustomer}}
+}
+
+docs {
+  Expect 200 { message: Booking cancelled }. Owner-only: another customer's id returns 404, providers get 403, non-pending bookings 409. Hard delete (no schema change). Requires create-booking-2 to have set bookingId2. Bearer-only.
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Me with customer JWT
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/api/auth/me
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jwtCustomer}}
+}
+
+docs {
+  Expect 200 with the normalized user from req.user. Runs with NO cookies - pure Bearer auth. Run login-customer first so jwtCustomer is set.
+}

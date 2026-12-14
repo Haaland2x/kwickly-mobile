@@ -1,0 +1,33 @@
+meta {
+  name: Admin list providers (capture ids)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/admin/providers
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jwtAdmin}}
+}
+
+test {
+  if (res.getStatus() === 200) {
+    var list = res.getBody();
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].email === bru.getEnvVar("demoProviderEmail")) {
+        bru.setEnvVar("demoProviderId", String(list[i].user_id));
+      }
+      if (list[i].email === bru.getEnvVar("fixtureProviderEmail") && list[i].status === "pending") {
+        bru.setEnvVar("pendingProviderId", String(list[i].user_id));
+      }
+    }
+  }
+}
+
+docs {
+  Expect 200 array, pending first. The test block captures demoProviderId and (while pending) pendingProviderId for approve-provider. Bearer-only.
+}

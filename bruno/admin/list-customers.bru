@@ -1,0 +1,19 @@
+meta {
+  name: Admin list customers
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/admin/customers
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jwtAdmin}}
+}
+
+docs {
+  Expect 200 array of customer accounts (id, name, email, status). Bearer-only. 403 for non-admin tokens.
+}

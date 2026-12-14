@@ -1,0 +1,24 @@
+meta {
+  name: Register provider
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/auth/register
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Fixture Provider",
+    "email": "{{fixtureProviderEmail}}",
+    "password": "{{demoProviderPassword}}",
+    "role": "provider"
+  }
+}
+
+docs {
+  Expect 201 first run, 409 if setup:demo or a previous run already created the fixture provider. Public endpoint (no auth). Provider starts pending; no token issued.
+}

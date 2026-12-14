@@ -1,0 +1,24 @@
+meta {
+  name: List services (public)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/services
+  body: none
+  auth: none
+}
+
+test {
+  if (res.getStatus() === 200) {
+    var list = res.getBody();
+    if (list.length > 0) {
+      bru.setEnvVar("serviceId", String(list[0].id));
+    }
+  }
+}
+
+docs {
+  Expect 200 array - no auth needed (public catalogue: active services from active providers only). Saves the first service id into serviceId for the booking requests; if the array is empty, run services/create-service first (provider JWT) and copy its id manually.
+}

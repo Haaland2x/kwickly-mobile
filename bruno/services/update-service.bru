@@ -1,0 +1,29 @@
+meta {
+  name: Update service (provider, owner)
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/api/services/{{serviceId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jwtProvider}}
+}
+
+body:json {
+  {
+    "title": "Bruno Test Service (updated)",
+    "description": "Updated by the Bruno collection over Bearer auth",
+    "category": "Cleaning",
+    "price": 30,
+    "location": "Testville"
+  }
+}
+
+docs {
+  Expect 200 { message: Service updated }. Ownership is enforced by provider_id in the WHERE clause: another provider's id returns 404 without leaking existence. Requires services/list-services or create-service to have set serviceId. Bearer-only.
+}

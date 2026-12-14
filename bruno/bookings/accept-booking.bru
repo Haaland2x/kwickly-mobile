@@ -1,0 +1,25 @@
+meta {
+  name: Accept booking (provider)
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/api/bookings/{{bookingId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jwtProvider}}
+}
+
+body:json {
+  {
+    "action": "accept"
+  }
+}
+
+docs {
+  Expect 200. Only the owning provider can transition a pending booking; customers get 403, other providers see 404 (ownership in WHERE). Runs before payments/create-payment (payment requires an accepted booking). Bearer-only. Requires create-booking to have set bookingId.
+}

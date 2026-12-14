@@ -1,0 +1,25 @@
+meta {
+  name: Admin approve pending provider
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{baseUrl}}/api/admin/providers/{{pendingProviderId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jwtAdmin}}
+}
+
+body:json {
+  {
+    "status": "active"
+  }
+}
+
+docs {
+  Expect 200 { message }. Run list-providers first so pendingProviderId is set (400 if empty). The fixture provider flips from pending to active: login-pending-provider then returns 200 instead of 403. Re-run npm run setup:demo to reset it to pending. Admin cannot change their own status (403). Bearer-only.
+}

@@ -1,0 +1,19 @@
+meta {
+  name: My services (provider)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/services/mine
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jwtProvider}}
+}
+
+docs {
+  Expect 200 array of the logged-in provider's services (including archived). Bearer-only, no cookies. Role check: 403 for customers/admins.
+}

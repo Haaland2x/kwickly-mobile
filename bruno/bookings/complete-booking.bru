@@ -1,0 +1,25 @@
+meta {
+  name: Complete booking (provider)
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{baseUrl}}/api/bookings/{{bookingId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jwtProvider}}
+}
+
+body:json {
+  {
+    "action": "complete"
+  }
+}
+
+docs {
+  Expect 200 only AFTER payments/create-payment succeeded (409 without payment, 409 if the date is in the future, 409 if already completed). Sequence: create-booking -> accept-booking -> payments/create-payment -> this. Bearer-only.
+}

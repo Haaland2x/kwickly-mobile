@@ -1,0 +1,19 @@
+meta {
+  name: Admin list payments
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/admin/payments
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jwtAdmin}}
+}
+
+docs {
+  Expect 200 array of simulated payments (amount, customer, service, created_at). Read-only: no refund or capture endpoints exist. Bearer-only.
+}

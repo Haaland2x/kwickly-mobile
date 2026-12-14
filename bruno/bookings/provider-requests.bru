@@ -1,0 +1,19 @@
+meta {
+  name: Provider booking requests
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/bookings/requests
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jwtProvider}}
+}
+
+docs {
+  Expect 200 array of pending/accepted requests for the provider's own services. Bearer-only. 403 for customers (role guard).
+}

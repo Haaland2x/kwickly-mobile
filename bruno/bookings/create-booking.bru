@@ -1,0 +1,32 @@
+meta {
+  name: Create booking (customer)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/bookings
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jwtCustomer}}
+}
+
+body:json {
+  {
+    "service_id": {{serviceId}},
+    "booking_date": "{{bookingDate}}"
+  }
+}
+
+test {
+  if (res.getStatus() === 201) {
+    bru.setEnvVar("bookingId", String(res.getBody().booking_id));
+  }
+}
+
+docs {
+  Expect 201 with booking_id (saved into bookingId). bookingDate comes from setup:demo (today - required so accept/pay/complete all work). 409 if this customer already has an open booking for that service/date. Bearer-only, no cookies, no CSRF header. Requires login-customer and serviceId.
+}

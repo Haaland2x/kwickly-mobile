@@ -1,0 +1,28 @@
+meta {
+  name: Login admin (capture JWT)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{demoAdminEmail}}",
+    "password": "{{demoAdminPassword}}"
+  }
+}
+
+test {
+  if (res.getStatus() === 200) {
+    bru.setEnvVar("jwtAdmin", res.getBody().token);
+  }
+}
+
+docs {
+  Expect 200 with { role, token }; no cookies or CSRF token. Saves the JWT into jwtAdmin for all admin Bearer requests. The demo admin exists only via npm run setup:demo (no public admin registration).
+}

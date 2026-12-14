@@ -1,0 +1,1 @@
+-- Seed accounts after authentication is implemented. Never insert plaintext passwords.

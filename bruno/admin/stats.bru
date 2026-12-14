@@ -1,0 +1,25 @@
+meta {
+  name: Admin stats
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/admin/stats
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jwtAdmin}}
+}
+
+test {
+  if (res.getStatus() === 200) {
+    bru.setEnvVar("adminStatsOk", "true");
+  }
+}
+
+docs {
+  Expect 200 with live MySQL counts (customers, providers, services, bookings, payments). Bearer-only, no cookies. 401 without token, 403 for customer/provider tokens (role guard).
+}

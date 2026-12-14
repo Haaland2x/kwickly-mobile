@@ -1,0 +1,24 @@
+meta {
+  name: Register rejects admin role
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/auth/register
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Sneaky Admin",
+    "email": "sneaky.admin@kwickly.test",
+    "password": "{{demoCustomerPassword}}",
+    "role": "admin"
+  }
+}
+
+docs {
+  Expect 400. Public registration allows customer or provider only; admins come from npm run setup:admin / setup:demo.
+}

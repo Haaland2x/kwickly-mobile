@@ -1,0 +1,19 @@
+meta {
+  name: Admin list services
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/admin/services
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jwtAdmin}}
+}
+
+docs {
+  Expect 200 array with provider_name, provider_status and booking_count per service (archive preserves booking history). Bearer-only.
+}

@@ -1,0 +1,35 @@
+meta {
+  name: Create service (provider)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/services
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jwtProvider}}
+}
+
+body:json {
+  {
+    "title": "Bruno Test Service",
+    "description": "Created by the Bruno collection over Bearer auth",
+    "category": "Cleaning",
+    "price": 25.5,
+    "location": "Testville"
+  }
+}
+
+test {
+  if (res.getStatus() === 201) {
+    bru.setEnvVar("serviceId", String(res.getBody().id));
+  }
+}
+
+docs {
+  Expect 201 with { message, id }. Bearer-only. provider_id comes from the token, never the body. Saves id into serviceId. Requires login-provider (jwtProvider).
+}

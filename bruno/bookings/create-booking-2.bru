@@ -1,0 +1,32 @@
+meta {
+  name: Create booking 2 + Cancel (customer)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/bookings
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jwtCustomer}}
+}
+
+body:json {
+  {
+    "service_id": {{serviceId}},
+    "booking_date": "{{bookingDate2}}"
+  }
+}
+
+test {
+  if (res.getStatus() === 201) {
+    bru.setEnvVar("bookingId2", String(res.getBody().booking_id));
+  }
+}
+
+docs {
+  Expect 201 with booking_id saved into bookingId2 (tomorrow's date from setup:demo - no conflict with bookingId). Then run cancel-booking (seq 8) to delete it: only pending bookings can be cancelled, by their owner only. 409 if an open booking already exists for that date.
+}

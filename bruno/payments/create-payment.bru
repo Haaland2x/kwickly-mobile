@@ -1,0 +1,25 @@
+meta {
+  name: Create payment (customer, simulated)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/payments
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jwtCustomer}}
+}
+
+body:json {
+  {
+    "booking_id": {{bookingId}}
+  }
+}
+
+docs {
+  Expect 201 for an accepted booking not yet paid; 409 while pending, 409 if already paid. Simulated only - no card fields, no gateway; amount is the booking's price snapshot. Owner-only: another customer's booking returns 404. Sequence: create-booking -> accept-booking -> this -> bookings/complete-booking. Bearer-only, no cookies, no CSRF header.
+}

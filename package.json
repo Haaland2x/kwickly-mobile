@@ -1,0 +1,23 @@
+{
+  "name": "kwickly",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node scripts/integration-test.js",
+    "test:jwt": "node scripts/jwt-test.js",
+    "test:e2e": "node scripts/e2e-workflow-test.js",
+    "setup:admin": "node scripts/setup-admin.js",
+    "setup:demo": "node scripts/setup-demo.js",
+    "setup:passwords": "node scripts/setup-passwords.js",
+    "setup:services": "node scripts/setup-services.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.14.0"
+  }
+}
